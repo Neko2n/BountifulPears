@@ -158,13 +158,13 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
     // Content
-    implementation name: "natures_spirit-2.3.0-1.21.1" // Nature's Spirit
+    compileOnly name: "natures_spirit-2.3.0-1.21.1" // Nature's Spirit
     implementation "maven.modrinth:kjZCvAn6:kFPJl0ig" // No Man's Land
     implementation name: "bountifulfares-neoforge-1.21.1-3.1.0" // Bountiful Fares
     
     // Libraries
-    implementation "maven.modrinth:bgDhVmqz:6oD2aKnX" // Nexus Lib (required by Bountiful Fares)
-    implementation "maven.modrinth:XaDC71GB:qPASucBM" // Lithostitched (required by Nature's Spirit)
+    implementation "maven.modrinth:bgDhVmqz:y8nzE8x2" // Nexus Lib (required by Bountiful Fares)
+    compileOnly "maven.modrinth:XaDC71GB:qPASucBM" // Lithostitched (required by Nature's Spirit)
 
 }
 
