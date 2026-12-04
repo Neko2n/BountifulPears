@@ -3,6 +3,7 @@ package com.nekotune.bountifulpears.shared.registries.content;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import com.farcr.nomansland.common.registry.items.NMLItems;
 import com.nekotune.bountifulpears.BountifulPears;
 import com.nekotune.bountifulpears.data.worldgen.BPTreeGrowers;
 import com.nekotune.bountifulpears.shared.definitions.block.pear.HangingPearBlock;
@@ -45,7 +46,7 @@ public class BPBlocks {
     static {
         PEAR_BLOCK = new DeferredBlock.Builder<>(
                 "pear_block",
-                (properties) -> new PearBlock(
+                (properties) -> new PearBlock(NMLItems.PEAR, false,
                         Properties.ofFullCopy(BFBlocks.APPLE_BLOCK.get())
                                 .mapColor(MapColor.COLOR_LIGHT_GREEN)))
                 .register();

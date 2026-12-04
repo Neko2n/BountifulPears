@@ -160,7 +160,7 @@ dependencies {
     // Content
     implementation name: "natures_spirit-2.3.0-1.21.1" // Nature's Spirit
     implementation "maven.modrinth:kjZCvAn6:kFPJl0ig" // No Man's Land
-    implementation "maven.modrinth:YgrSDjlb:3EC8C1GU" // Bountiful Fares
+    implementation name: "bountifulfares-neoforge-1.21.1-3.1.0" // Bountiful Fares
     
     // Libraries
     implementation "maven.modrinth:bgDhVmqz:6oD2aKnX" // Nexus Lib (required by Bountiful Fares)
