@@ -1,8 +1,7 @@
 package com.nekotune.bountifulpears.shared.definitions.block.pear;
 
-import java.util.function.Supplier;
-
 import com.farcr.nomansland.common.registry.items.NMLItems;
+import com.nekotune.bountifulpears.data.BPLootTables;
 import com.nekotune.bountifulpears.data.tags.BPBlockTags;
 
 import net.hecco.bountifulfares.definition.block.custom.HangingFruitBlock;
@@ -20,7 +19,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -43,8 +41,6 @@ public class HangingPearBlock extends HangingFruitBlock {
 
    private static final VoxelShape[] SHAPES;
    private static final VoxelShape[] COLL_SHAPES;
-
-   public static final Supplier<Item> FRUIT_ITEM = NMLItems.PEAR;
 
    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
       VoxelShape voxelShape = SHAPES[(Integer)state.getValue(AGE)];
@@ -78,7 +74,7 @@ public class HangingPearBlock extends HangingFruitBlock {
    public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
       int i = (Integer)state.getValue(AGE);
       if (i == 4) {
-         HangingFruitBlock.popResource(world, pos, new ItemStack(FRUIT_ITEM.get(), 1));
+         HangingFruitBlock.popResource(BPLootTables.HANGING_PEAR, player, world, pos);
          world.playSound((Player)null, pos, (SoundEvent)BFSounds.HANGING_FRUIT_PICK.get(), SoundSource.BLOCKS, 1.0F, 0.8F + world.random.nextFloat() * 0.4F);
          if (!world.isClientSide()) {
             if (((IPlatformHelper)Services.PLATFORM.get()).getBoolConfigValue("fruitReplaceWhenPicked")) {
@@ -99,7 +95,7 @@ public class HangingPearBlock extends HangingFruitBlock {
    }
 
    public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state) {
-      return new ItemStack(FRUIT_ITEM.get());
+      return new ItemStack(NMLItems.PEAR.get());
    }
 
    static {
